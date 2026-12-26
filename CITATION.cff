@@ -8,16 +8,15 @@ authors:
   - name: "BDArgentumAI"
     website: "https://bdargentumai.com"
     email: "hello@bdargentumai.com"
+  - family-names: "Bullard"
+    given-names: "Vaughn"
+    affiliation: "BDArgentumAI"
 repository-code: "https://github.com/BDArgentumAI/ai-reference-models"
 url: "https://bdargentumai.com/standards/"
-# Zenodo Concept DOI and Version DOI placeholders (minted at public release):
-# identifiers:
-#   - type: doi
-#     value: "10.5281/zenodo.PENDING_CONCEPT_DOI"
-#     description: "Zenodo Concept DOI for all versions of BDArgentumAI Open Reference Models"
-#   - type: doi
-#     value: "10.5281/zenodo.PENDING_VERSION_DOI"
-#     description: "Zenodo Version DOI for v1.0.0"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25659902"
+    description: "Zenodo DOI for BDArgentumAI Open Reference Models v1.0.0"
 keywords:
   - "AI governance"
   - "human oversight"
