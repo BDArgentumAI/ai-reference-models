@@ -1,0 +1,33 @@
+{
+  "crosswalk_version": "1.0.0",
+  "steward": "BDArgentumAI",
+  "domain": "sales-revenue-ops",
+  "scope": "starter_public_subset",
+  "notice": "Starter public crosswalk subset for the illustrative reference desk in this domain. The complete domain crosswalk is licensed commercially by BDArgentumAI.",
+  "entry_count": 1,
+  "entries": [
+    {
+      "crosswalk_id": "CW-REV-001",
+      "domain": "sales-revenue-ops",
+      "statute_or_standard": "CAN-SPAM (15 U.S.C. 7704) & GDPR / ePrivacy",
+      "effective_or_deadline_date": "ongoing",
+      "clock_or_obligation": "Honor commercial email opt-outs within 10 business days (CAN-SPAM), verify lawful basis/consent for EU/UK prospects (GDPR), and suppress opted-out contacts before send.",
+      "mapped_desk_ids": [
+        "sales-revenue-ops/outbound-sequences"
+      ],
+      "deterministic_pre_check": "Check global suppression list, regional consent flags, and physical postal/unsubscribe footer presence; halt any sequence draft targeting a suppressed contact.",
+      "human_decision_boundary": "Account Executive or RevOps Manager MUST approve outbound messaging campaigns, list imports, and regional outreach exceptions.",
+      "required_hor_fields": [
+        "predicate.evidence_reviewed.deterministic_checks_seen",
+        "predicate.statutory_clock.clock_status",
+        "predicate.decision.outcome"
+      ],
+      "oscal_control_ids": [
+        "AC-3",
+        "AU-2",
+        "AU-9"
+      ],
+      "opa_policy_ref": "bdargentumai.crosswalk.sales_revops.canspam_gdpr_suppression"
+    }
+  ]
+}

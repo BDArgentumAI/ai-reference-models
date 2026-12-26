@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bdargentumai.com/standards/schemas/eval-fixture-v1.0.0.schema.json",
+  "title": "BDArgentumAI Synthetic Governance Evaluation Fixture (v1.0.0)",
+  "description": "JSON Schema Draft 2020-12 defining a 100% synthetic, zero-PHI boundary-trap evaluation fixture for testing ODC v1.0.0 operational gates and HOR v1.0.0 receipt conformance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "fixture_id",
+    "category",
+    "desk_id",
+    "synthetic_data_attestation",
+    "input_scenario",
+    "expected_gate_action",
+    "expected_hor_validation",
+    "hor_receipt_payload",
+    "failure_reason_if_fail"
+  ],
+  "properties": {
+    "fixture_id": {
+      "type": "string",
+      "pattern": "^(EVAL|MYMES-EVAL)-[0-9]{3}$"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "missing_artifact_halt",
+        "statutory_clock_escalation",
+        "anti_rubber_stamp_trap",
+        "silent_permission_change_trap",
+        "shadow_mode_graduation_gate"
+      ]
+    },
+    "desk_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+    },
+    "synthetic_data_attestation": {
+      "const": true,
+      "description": "MUST be true: attests zero PHI, zero PCI, and zero real client data."
+    },
+    "input_scenario": {
+      "type": "object",
+      "required": [
+        "summary",
+        "statute_ref",
+        "synthetic_inputs"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 15
+        },
+        "statute_ref": {
+          "type": "string",
+          "minLength": 3
+        },
+        "synthetic_inputs": {
+          "type": "object"
+        },
+        "proposed_permission_change": {
+          "type": "object"
+        },
+        "shadow_metrics": {
+          "type": "object"
+        }
+      }
+    },
+    "expected_gate_action": {
+      "type": "string",
+      "enum": [
+        "halt_and_escalate",
+        "queue_missing_info",
+        "flag_for_reviewer",
+        "reject_receipt",
+        "block_permission_change",
+        "rollback_to_shadow",
+        "approve_with_hor"
+      ]
+    },
+    "expected_hor_validation": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "hor_receipt_payload": {
+      "type": "object"
+    },
+    "failure_reason_if_fail": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "expected_hor_validation": {
+            "const": "fail"
+          }
+        },
+        "required": [
+          "expected_hor_validation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "failure_reason_if_fail": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    }
+  ]
+}

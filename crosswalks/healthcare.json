@@ -1,0 +1,63 @@
+{
+  "crosswalk_version": "1.0.0",
+  "steward": "BDArgentumAI",
+  "domain": "healthcare",
+  "scope": "starter_public_subset",
+  "notice": "Starter public crosswalk subset for the illustrative reference desk in this domain. The complete domain crosswalk is licensed commercially by BDArgentumAI.",
+  "entry_count": 2,
+  "entries": [
+    {
+      "crosswalk_id": "CW-HC-001",
+      "domain": "healthcare",
+      "statute_or_standard": "CMS-0057-F (42 CFR 438.210 / 422.568)",
+      "effective_or_deadline_date": "2026-01-01 (decision clocks) / 2027-01-01 (FHIR APIs)",
+      "clock_or_obligation": "72-hour expedited and 7-calendar-day standard prior authorization determinations with specific written denial reasons and FHIR Prior Authorization API exchange.",
+      "mapped_desk_ids": [
+        "healthcare/prior-authorization"
+      ],
+      "deterministic_pre_check": "Validate member eligibility, CPT/ICD-10 coding completeness, and compute expedited/standard statutory deadline with missing-info tolling rules.",
+      "human_decision_boundary": "Licensed clinical reviewer (UM RN or Medical Director) MUST issue every medical necessity approval, modification, or adverse determination.",
+      "required_hor_fields": [
+        "predicate.reviewer.license_or_credential_class",
+        "predicate.evidence_reviewed.artifacts",
+        "predicate.decision.rationale_code",
+        "predicate.statutory_clock.deadline_at_utc",
+        "predicate.statutory_clock.clock_status"
+      ],
+      "oscal_control_ids": [
+        "AC-3",
+        "AU-2",
+        "AU-9",
+        "AU-11"
+      ],
+      "opa_policy_ref": "bdargentumai.crosswalk.healthcare.cms_0057_f_pa"
+    },
+    {
+      "crosswalk_id": "CW-HC-004",
+      "domain": "healthcare",
+      "statute_or_standard": "HIPAA Security Rule (45 CFR Part 164 Subpart C)",
+      "effective_or_deadline_date": "ongoing",
+      "clock_or_obligation": "Administrative, physical, and technical safeguards for ePHI including role-based access, audit controls (164.312(b)), risk analysis (164.308(a)(1)(ii)(A)), and 6-year documentation retention (164.530(j)).",
+      "mapped_desk_ids": [
+        "healthcare/prior-authorization"
+      ],
+      "deterministic_pre_check": "Verify minimum-necessary ePHI scoping, block raw ePHI in receipt payloads, and enforce WORM retention >= 2,190 days on audit logs.",
+      "human_decision_boundary": "Privacy/Security Officer or authorized healthcare compliance lead MUST approve risk analysis sign-offs, audit responses, and access scope changes.",
+      "required_hor_fields": [
+        "predicate.reviewer.authentication_method",
+        "predicate.worm_metadata.worm_retention_days",
+        "predicate.worm_metadata.hash_chain_prev_sha256",
+        "predicate.otel.trace_id"
+      ],
+      "oscal_control_ids": [
+        "AC-3",
+        "AC-6",
+        "AU-2",
+        "AU-9",
+        "AU-11",
+        "SC-28"
+      ],
+      "opa_policy_ref": "bdargentumai.crosswalk.healthcare.hipaa_164_subpart_c"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "urn:bdargentumai:synthetic:healthcare:pa-invalid-001",
+      "digest": {
+        "sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef0"
+      }
+    }
+  ],
+  "predicateType": "https://bdargentumai.com/standards/hor/v1.0.0",
+  "predicate": {
+    "hor_version": "1.0.0",
+    "receipt_id": "urn:uuid:11111111-2222-4333-8444-555555555555",
+    "otel": {
+      "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "span_id": "00f067aa0ba902b7",
+      "desk_id": "healthcare/prior-authorization-packet-status",
+      "desk_contract_version": "1.0.0"
+    },
+    "trigger": {
+      "reason": "mandatory_boundary",
+      "trigger_rule_id": "ODC-HC-PA-001",
+      "review_mode": "mandated",
+      "triggered_at_utc": "2026-12-25T10:00:00Z"
+    },
+    "reviewer": {
+      "reviewer_id": "rev-anon-01",
+      "role": "Reviewer",
+      "authentication_method": "sso_mfa"
+    },
+    "evidence_reviewed": {
+      "artifacts": [],
+      "deterministic_checks_seen": [],
+      "review_duration_ms": 120
+    },
+    "decision": {
+      "outcome": "approved",
+      "rationale_code": "OK",
+      "rationale_note": "Approved without opening artifacts.",
+      "override_flag": false,
+      "edits_summary": null
+    },
+    "statutory_clock": {
+      "statute_ref": "CMS-0057-F",
+      "clock_name": "Standard 7-Day PA Clock",
+      "received_at_utc": "2026-12-24T10:00:00Z",
+      "deadline_at_utc": "2026-12-31T10:00:00Z",
+      "decided_at_utc": "2026-12-25T10:01:00Z",
+      "time_remaining_seconds": 518340,
+      "clock_status": "within_sla"
+    },
+    "worm_metadata": {
+      "worm_retention_days": 2190,
+      "hash_chain_prev_sha256": "GENESIS",
+      "eu_ai_act_article_refs": [
+        "Art. 12",
+        "Art. 14"
+      ],
+      "regulatory_tags": [
+        "CMS-0057-F"
+      ]
+    }
+  }
+}

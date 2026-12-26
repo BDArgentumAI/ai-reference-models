@@ -1,0 +1,457 @@
+{
+  "catalog_version": "1.0.0",
+  "spec_version": "1.0.0",
+  "steward": "BDArgentumAI",
+  "catalog_scope": "illustrative_reference",
+  "notice": "Illustrative reference contracts demonstrating the ODC v1.0.0 schema. Full sector desk libraries are licensed commercially by BDArgentumAI and are not included in this public repository.",
+  "total_desks": 5,
+  "desks": [
+    {
+      "spec_version": "1.0.0",
+      "desk_id": "healthcare/prior-authorization",
+      "sector": "healthcare",
+      "title": "Prior Authorization Packet & Status Desk",
+      "summary": "Free \u00b7 Reply and proposal direction within one business day \u00b7 NDA before details",
+      "source_url": "https://bdargentumai.com/solutions/healthcare/prior-authorization/",
+      "intake_channels": [
+        "FHIR R4 / EDI X12 portal",
+        "Provider fax and secure email queue",
+        "EHR / UM inbox"
+      ],
+      "connected_systems": [
+        "Utilization Management platform",
+        "EHR / claims system",
+        "Document management repository"
+      ],
+      "deterministic_pre_checks": [
+        {
+          "rule_id": "DET-HC-PRIORAUT-ELIG-01",
+          "description": "Verify member eligibility, plan coverage dates, and NPI validity against authoritative enrollment records before drafting.",
+          "fail_action": "halt_and_escalate"
+        },
+        {
+          "rule_id": "DET-HC-PRIORAUT-DOC-02",
+          "description": "Verify required clinical attachments, diagnosis/procedure codes, and statutory clock timestamps are present.",
+          "fail_action": "queue_missing_info"
+        },
+        {
+          "rule_id": "DET-HC-PRIORAUT-PHI-03",
+          "description": "Verify minimum-necessary PHI scoping and absence of unverified clinical assertions in draft outputs.",
+          "fail_action": "flag_for_reviewer"
+        }
+      ],
+      "human_decision_boundary": {
+        "non_negotiable_human_actions": [
+          "EHR exports or FHIR resources, payer portals, fax lines, clearinghouse or electronic prior authorization connections, and the practice's work queue.",
+          "As payer APIs become available under CMS-0057-F, the desk can be connected to them where the payer supports it."
+        ],
+        "prohibited_autonomous_actions": [
+          "Sending external communications, notices, or filings from the Prior Authorization Packet & Status Desk without an approved HOR v1.0.0 receipt.",
+          "Modifying final financial, clinical, safety, or binding contract records autonomously without human sign-off."
+        ],
+        "required_reviewer_role": "Licensed Clinical / Healthcare Operations Supervisor",
+        "hor_receipt_required": true
+      },
+      "statutory_clocks": [
+        {
+          "statute_ref": "CMS-0057-F (42 CFR 438.210)",
+          "clock_name": "Prior Authorization & Determination SLA",
+          "sla_window": "72 hours expedited / 7 calendar days standard",
+          "tolling_permitted": true
+        },
+        {
+          "statute_ref": "HIPAA Security Rule (45 CFR Part 164 Subpart C)",
+          "clock_name": "Audit Log Retention and Access Review",
+          "sla_window": "6 years WORM retention",
+          "tolling_permitted": false
+        }
+      ],
+      "shadow_mode_graduation": {
+        "min_shadow_days": 14,
+        "min_sample_cases": 100,
+        "exact_match_floor": 0.97,
+        "severe_error_ceiling": 0,
+        "drift_rollback_trigger": "Exact-match rate falls below floor over a rolling 7-day window or any single severe compliance/safety error occurs."
+      },
+      "kill_switch_and_permissions": {
+        "halt_triggers": [
+          "Any severe error, unauthorized write attempt, or unverified citation detected by deterministic guardrails.",
+          "Human override rate spikes more than 15 percentage points above shadow-mode baseline over 48 hours.",
+          "Manual halt invoked by operations lead, compliance officer, or security team."
+        ],
+        "fallback_mode": "manual_queue_routing",
+        "permission_change_audit_required": true,
+        "max_halt_latency_seconds": 15
+      },
+      "interoperability_hooks": {
+        "opa_policy_package": "bdargentumai.odc.healthcare.prior_authorization",
+        "oscal_control_ids": [
+          "AC-3",
+          "AU-2",
+          "AU-9",
+          "AU-11",
+          "CM-3",
+          "SC-28"
+        ],
+        "otel_service_name": "bdargentumai-desk-healthcare-prior-authorization"
+      }
+    },
+    {
+      "spec_version": "1.0.0",
+      "desk_id": "commercial-insurance/acord-submission-prep",
+      "sector": "commercial-insurance",
+      "title": "ACORD Submission & Market Packet Prep Desk",
+      "summary": "Free \u00b7 Reply and proposal direction within one business day \u00b7 NDA before details",
+      "source_url": "https://bdargentumai.com/solutions/commercial-insurance/acord-submission-prep/",
+      "intake_channels": [
+        "Agency email and carrier portal submissions",
+        "ACORD application intake queue",
+        "Client renewal and endorsement inbox"
+      ],
+      "connected_systems": [
+        "Agency Management System (AMS)",
+        "Carrier submission and rating portals",
+        "Document management and E&O log"
+      ],
+      "deterministic_pre_checks": [
+        {
+          "rule_id": "DET-INS-ACORDSUB-ACORD-01",
+          "description": "Validate ACORD form completeness, policy effective/expiration dates, and named insured consistency against AMS records.",
+          "fail_action": "queue_missing_info"
+        },
+        {
+          "rule_id": "DET-INS-ACORDSUB-COV-02",
+          "description": "Detect coverage limit reductions, new exclusions, or sublimit discrepancies between expiring terms and carrier quotes.",
+          "fail_action": "flag_for_reviewer"
+        },
+        {
+          "rule_id": "DET-INS-ACORDSUB-BIND-03",
+          "description": "Block any autonomous binding, cancellation, or certificate issuance without licensed producer sign-off.",
+          "fail_action": "halt_and_escalate"
+        }
+      ],
+      "human_decision_boundary": {
+        "non_negotiable_human_actions": [
+          "Your licensed producer reviews every submission, answers or approves the questions to the insured, and decides which markets receive the packet.",
+          "The agent never signs an application, represents facts the documents do not support, or submits to a carrier on its own."
+        ],
+        "prohibited_autonomous_actions": [
+          "Sending external communications, notices, or filings from the ACORD Submission & Market Packet Prep Desk without an approved HOR v1.0.0 receipt.",
+          "Modifying final financial, clinical, safety, or binding contract records autonomously without human sign-off."
+        ],
+        "required_reviewer_role": "Licensed P&C Producer / Commercial Account Executive",
+        "hor_receipt_required": true
+      },
+      "statutory_clocks": [
+        {
+          "statute_ref": "NYDFS 23 NYCRR Part 500",
+          "clock_name": "Cybersecurity Audit Trail & Access Control Verification",
+          "sla_window": "5-year audit trail retention; 72-hour incident notice",
+          "tolling_permitted": false
+        },
+        {
+          "statute_ref": "NAIC Model Bulletin on AI",
+          "clock_name": "AI-Assisted Underwriting & Proposal Governance Review",
+          "sla_window": "Prior to client delivery or policy binding",
+          "tolling_permitted": false
+        }
+      ],
+      "shadow_mode_graduation": {
+        "min_shadow_days": 14,
+        "min_sample_cases": 100,
+        "exact_match_floor": 0.96,
+        "severe_error_ceiling": 0,
+        "drift_rollback_trigger": "Exact-match rate falls below floor over a rolling 7-day window or any single severe compliance/safety error occurs."
+      },
+      "kill_switch_and_permissions": {
+        "halt_triggers": [
+          "Any severe error, unauthorized write attempt, or unverified citation detected by deterministic guardrails.",
+          "Human override rate spikes more than 15 percentage points above shadow-mode baseline over 48 hours.",
+          "Manual halt invoked by operations lead, compliance officer, or security team."
+        ],
+        "fallback_mode": "manual_queue_routing",
+        "permission_change_audit_required": true,
+        "max_halt_latency_seconds": 15
+      },
+      "interoperability_hooks": {
+        "opa_policy_package": "bdargentumai.odc.commercial_insurance.acord_submission_prep",
+        "oscal_control_ids": [
+          "AC-3",
+          "AC-6",
+          "AU-2",
+          "AU-9",
+          "CM-3",
+          "RA-5"
+        ],
+        "otel_service_name": "bdargentumai-desk-commercial-insurance-acord-submission-prep"
+      }
+    },
+    {
+      "spec_version": "1.0.0",
+      "desk_id": "aviation/sms-readiness",
+      "sector": "aviation",
+      "title": "SMS Safety Reporting & Readiness Desk",
+      "summary": "Free \u00b7 Reply and proposal direction within one business day \u00b7 NDA before details",
+      "source_url": "https://bdargentumai.com/solutions/aviation/sms-readiness/",
+      "intake_channels": [
+        "Broker RFQ and charter email queue",
+        "Flight scheduling and dispatch feed",
+        "SMS safety reporting portal"
+      ],
+      "connected_systems": [
+        "Flight scheduling and dispatch system (FBO / Part 135)",
+        "Maintenance tracking / MEL log",
+        "Broker CRM and document store"
+      ],
+      "deterministic_pre_checks": [
+        {
+          "rule_id": "DET-AV-SMSREADI-PART135-01",
+          "description": "Verify aircraft certificate status, active MEL deferrals, and crew flight/duty limits against Part 135 thresholds.",
+          "fail_action": "halt_and_escalate"
+        },
+        {
+          "rule_id": "DET-AV-SMSREADI-DISC-02",
+          "description": "Verify operating carrier identity, tail number consistency, and required 14 CFR 295.24 broker disclosure fields.",
+          "fail_action": "queue_missing_info"
+        },
+        {
+          "rule_id": "DET-AV-SMSREADI-SMS-03",
+          "description": "Cross-check operational changes against open SMS hazard assessments and NOTAM / runway advisories.",
+          "fail_action": "flag_for_reviewer"
+        }
+      ],
+      "human_decision_boundary": {
+        "non_negotiable_human_actions": [
+          "Inputs come from your safety inbox, report form or crew messaging channel.",
+          "Entries are written to your SMS software or spreadsheet risk register, and supporting documents and photos are stored in your document store with links back to each entry."
+        ],
+        "prohibited_autonomous_actions": [
+          "Sending external communications, notices, or filings from the SMS Safety Reporting & Readiness Desk without an approved HOR v1.0.0 receipt.",
+          "Modifying final financial, clinical, safety, or binding contract records autonomously without human sign-off."
+        ],
+        "required_reviewer_role": "Part 135 Operations Manager / Director of Operations",
+        "hor_receipt_required": true
+      },
+      "statutory_clocks": [
+        {
+          "statute_ref": "FAA 14 CFR Part 5 (5.95 and 5.97)",
+          "clock_name": "SMS Hazard Assessment & Safety Record Retention",
+          "sla_window": "Immediate escalation on high-severity hazard; 5-year record retention",
+          "tolling_permitted": false
+        },
+        {
+          "statute_ref": "DOT 14 CFR 295.24",
+          "clock_name": "Air Charter Broker Pre-Contract & Substitution Disclosure",
+          "sla_window": "Prior to contracting and promptly upon carrier/aircraft change",
+          "tolling_permitted": false
+        }
+      ],
+      "shadow_mode_graduation": {
+        "min_shadow_days": 14,
+        "min_sample_cases": 75,
+        "exact_match_floor": 0.97,
+        "severe_error_ceiling": 0,
+        "drift_rollback_trigger": "Exact-match rate falls below floor over a rolling 7-day window or any single severe compliance/safety error occurs."
+      },
+      "kill_switch_and_permissions": {
+        "halt_triggers": [
+          "Any severe error, unauthorized write attempt, or unverified citation detected by deterministic guardrails.",
+          "Human override rate spikes more than 15 percentage points above shadow-mode baseline over 48 hours.",
+          "Manual halt invoked by operations lead, compliance officer, or security team."
+        ],
+        "fallback_mode": "manual_queue_routing",
+        "permission_change_audit_required": true,
+        "max_halt_latency_seconds": 15
+      },
+      "interoperability_hooks": {
+        "opa_policy_package": "bdargentumai.odc.aviation.sms_readiness",
+        "oscal_control_ids": [
+          "AC-3",
+          "AU-2",
+          "AU-9",
+          "CM-3",
+          "IR-4",
+          "SI-4"
+        ],
+        "otel_service_name": "bdargentumai-desk-aviation-sms-readiness"
+      }
+    },
+    {
+      "spec_version": "1.0.0",
+      "desk_id": "logistics/customs-prep",
+      "sector": "logistics",
+      "title": "Customs Entry Pre-Check Desk",
+      "summary": "Free \u00b7 Reply and proposal direction within one business day \u00b7 NDA before details",
+      "source_url": "https://bdargentumai.com/solutions/logistics/customs-prep/",
+      "intake_channels": [
+        "Shipper and broker EDI / email packet queue",
+        "Carrier milestone and port status feeds",
+        "Customs and detention invoice inbox"
+      ],
+      "connected_systems": [
+        "Transportation Management System (TMS)",
+        "Customs brokerage / CBP ACE filing portal",
+        "Freight accounting and document store"
+      ],
+      "deterministic_pre_checks": [
+        {
+          "rule_id": "DET-LOG-CUSTOMSP-ACE-01",
+          "description": "Verify commercial invoice, packing list, bill of lading, HTS codes, and country-of-origin fields match prior to customs filing.",
+          "fail_action": "queue_missing_info"
+        },
+        {
+          "rule_id": "DET-LOG-CUSTOMSP-ISF-02",
+          "description": "Check ISF 10+2 and Section 321 / formal entry filing deadlines against vessel loading schedule.",
+          "fail_action": "halt_and_escalate"
+        },
+        {
+          "rule_id": "DET-LOG-CUSTOMSP-FMC-03",
+          "description": "Validate demurrage and detention invoice elements against FMC 46 CFR Part 541 billing requirements.",
+          "fail_action": "flag_for_reviewer"
+        }
+      ],
+      "human_decision_boundary": {
+        "non_negotiable_human_actions": [
+          "Shipper and supplier email with PDF, scan and photo attachments, forwarder arrival notices, the broker's document mailbox, document management storage, and the customs software where the licensed broker prepares entries."
+        ],
+        "prohibited_autonomous_actions": [
+          "Sending external communications, notices, or filings from the Customs Entry Pre-Check Desk without an approved HOR v1.0.0 receipt.",
+          "Modifying final financial, clinical, safety, or binding contract records autonomously without human sign-off."
+        ],
+        "required_reviewer_role": "Licensed Customs Broker / Freight Operations Supervisor",
+        "hor_receipt_required": true
+      },
+      "statutory_clocks": [
+        {
+          "statute_ref": "CBP ACE / ISF 10+2 (19 CFR Part 149)",
+          "clock_name": "Importer Security Filing Pre-Lading Clock",
+          "sla_window": "24 hours prior to vessel lading at foreign port",
+          "tolling_permitted": false
+        },
+        {
+          "statute_ref": "FMC 46 CFR Part 541",
+          "clock_name": "Demurrage and Detention Invoice Issuance & Dispute Window",
+          "sla_window": "30 calendar days invoice issuance; 30-day dispute window",
+          "tolling_permitted": false
+        }
+      ],
+      "shadow_mode_graduation": {
+        "min_shadow_days": 14,
+        "min_sample_cases": 100,
+        "exact_match_floor": 0.97,
+        "severe_error_ceiling": 0,
+        "drift_rollback_trigger": "Exact-match rate falls below floor over a rolling 7-day window or any single severe compliance/safety error occurs."
+      },
+      "kill_switch_and_permissions": {
+        "halt_triggers": [
+          "Any severe error, unauthorized write attempt, or unverified citation detected by deterministic guardrails.",
+          "Human override rate spikes more than 15 percentage points above shadow-mode baseline over 48 hours.",
+          "Manual halt invoked by operations lead, compliance officer, or security team."
+        ],
+        "fallback_mode": "manual_queue_routing",
+        "permission_change_audit_required": true,
+        "max_halt_latency_seconds": 15
+      },
+      "interoperability_hooks": {
+        "opa_policy_package": "bdargentumai.odc.logistics.customs_prep",
+        "oscal_control_ids": [
+          "AC-3",
+          "AU-2",
+          "AU-9",
+          "CM-3",
+          "SI-7"
+        ],
+        "otel_service_name": "bdargentumai-desk-logistics-customs-prep"
+      }
+    },
+    {
+      "spec_version": "1.0.0",
+      "desk_id": "sales-revenue-ops/outbound-sequences",
+      "sector": "sales-revenue-ops",
+      "title": "Multi-Channel Outbound Sequences Desk",
+      "summary": "Free \u00b7 Reply and proposal direction within one business day \u00b7 NDA before details",
+      "source_url": "https://bdargentumai.com/solutions/sales-revenue-ops/outbound-sequences/",
+      "intake_channels": [
+        "CRM pipeline and call-recording feeds",
+        "Inbound RFP, security questionnaire, and email threads",
+        "CPQ and renewal alert queue"
+      ],
+      "connected_systems": [
+        "CRM (Salesforce / HubSpot)",
+        "CPQ and contract management repository",
+        "Email, calendar, and billing ERP"
+      ],
+      "deterministic_pre_checks": [
+        {
+          "rule_id": "DET-REV-OUTBOUND-CRM-01",
+          "description": "Verify account ID, contact opt-out/consent status (CAN-SPAM / GDPR), and duplicate record checks before drafting outreach or updates.",
+          "fail_action": "halt_and_escalate"
+        },
+        {
+          "rule_id": "DET-REV-OUTBOUND-REV-02",
+          "description": "Validate pricing, discount thresholds, and non-standard contract terms against approved rate card and ASC 606 revenue rules.",
+          "fail_action": "flag_for_reviewer"
+        },
+        {
+          "rule_id": "DET-REV-OUTBOUND-DATA-03",
+          "description": "Check required opportunity fields, close dates, and supporting proposal artifacts for completeness.",
+          "fail_action": "queue_missing_info"
+        }
+      ],
+      "human_decision_boundary": {
+        "non_negotiable_human_actions": [
+          "Each SDR reviews and approves the drafts for their prospects before sending, and can edit tone or content.",
+          "Sequences for new segments, and any change to approved messaging, are signed off by the sales or marketing lead."
+        ],
+        "prohibited_autonomous_actions": [
+          "Sending external communications, notices, or filings from the Multi-Channel Outbound Sequences Desk without an approved HOR v1.0.0 receipt.",
+          "Modifying final financial, clinical, safety, or binding contract records autonomously without human sign-off."
+        ],
+        "required_reviewer_role": "Account Executive / Revenue Operations Manager",
+        "hor_receipt_required": true
+      },
+      "statutory_clocks": [
+        {
+          "statute_ref": "CAN-SPAM (15 U.S.C. 7704) / GDPR",
+          "clock_name": "Opt-Out Honoring & Consent Verification",
+          "sla_window": "10 business days CAN-SPAM opt-out; immediate suppression prior to send",
+          "tolling_permitted": false
+        },
+        {
+          "statute_ref": "ASC 606 (Revenue Recognition)",
+          "clock_name": "Contract Term & Non-Standard Clause Review",
+          "sla_window": "Prior to quote/order-form execution",
+          "tolling_permitted": false
+        }
+      ],
+      "shadow_mode_graduation": {
+        "min_shadow_days": 14,
+        "min_sample_cases": 100,
+        "exact_match_floor": 0.95,
+        "severe_error_ceiling": 0,
+        "drift_rollback_trigger": "Exact-match rate falls below floor over a rolling 7-day window or any single severe compliance/safety error occurs."
+      },
+      "kill_switch_and_permissions": {
+        "halt_triggers": [
+          "Any severe error, unauthorized write attempt, or unverified citation detected by deterministic guardrails.",
+          "Human override rate spikes more than 15 percentage points above shadow-mode baseline over 48 hours.",
+          "Manual halt invoked by operations lead, compliance officer, or security team."
+        ],
+        "fallback_mode": "manual_queue_routing",
+        "permission_change_audit_required": true,
+        "max_halt_latency_seconds": 15
+      },
+      "interoperability_hooks": {
+        "opa_policy_package": "bdargentumai.odc.sales_revenue_ops.outbound_sequences",
+        "oscal_control_ids": [
+          "AC-3",
+          "AU-2",
+          "AU-9",
+          "CM-3",
+          "SI-7"
+        ],
+        "otel_service_name": "bdargentumai-desk-sales-revenue-ops-outbound-sequences"
+      }
+    }
+  ]
+}

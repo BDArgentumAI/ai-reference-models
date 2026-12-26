@@ -1,0 +1,34 @@
+{
+  "crosswalk_version": "1.0.0",
+  "steward": "BDArgentumAI",
+  "domain": "logistics",
+  "scope": "starter_public_subset",
+  "notice": "Starter public crosswalk subset for the illustrative reference desk in this domain. The complete domain crosswalk is licensed commercially by BDArgentumAI.",
+  "entry_count": 1,
+  "entries": [
+    {
+      "crosswalk_id": "CW-LOG-001",
+      "domain": "logistics",
+      "statute_or_standard": "EO 14324 / Section 321 De Minimis Suspension & CBP ACE (19 CFR 143 / 163)",
+      "effective_or_deadline_date": "2025-08-29 (global de minimis suspension)",
+      "clock_or_obligation": "Formal/informal CBP ACE entry preparation with full HTS classification, country-of-origin verification, and 5-year customs recordkeeping (19 CFR Part 163).",
+      "mapped_desk_ids": [
+        "logistics/customs-prep"
+      ],
+      "deterministic_pre_check": "Reconcile commercial invoice, packing list, bill of lading, HTS tariff codes, and hazmat UN classifications (49 CFR Parts 171-180); hold packet on any discrepancy.",
+      "human_decision_boundary": "Licensed Customs Broker MUST approve HTS classifications, duty valuations, and final CBP ACE / AES transmission.",
+      "required_hor_fields": [
+        "predicate.reviewer.license_or_credential_class",
+        "predicate.evidence_reviewed.artifacts",
+        "predicate.worm_metadata.worm_retention_days"
+      ],
+      "oscal_control_ids": [
+        "AC-3",
+        "AU-2",
+        "AU-9",
+        "SI-7"
+      ],
+      "opa_policy_ref": "bdargentumai.crosswalk.logistics.cbp_ace_de_minimis"
+    }
+  ]
+}

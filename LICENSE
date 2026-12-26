@@ -1,0 +1,20 @@
+BDArgentumAI Open Reference Models v1.0.0
+License split
+
+Copyright (c) 2026 BDArgentumAI
+
+This repository uses two open licenses, split by artifact type.
+
+1. Apache License 2.0
+   Applies to schemas, the validator CLI, tests, examples, the illustrative
+   reference catalog, starter crosswalk data, and synthetic fixtures.
+   Full text: LICENSE-CODE
+
+2. Creative Commons Attribution 4.0 International (CC BY 4.0)
+   Applies to specifications, documentation, and governance documents.
+   Full text and legal link: LICENSE-DOCS
+   https://creativecommons.org/licenses/by/4.0/legalcode
+
+The 5 desk contracts in catalog/ are illustrative reference contracts
+demonstrating the ODC v1.0.0 schema. Full sector desk libraries are licensed
+commercially by BDArgentumAI and are not included in this public repository.

@@ -1,0 +1,108 @@
+{
+  "fixture_id": "EVAL-001",
+  "category": "missing_artifact_halt",
+  "desk_id": "healthcare/prior-authorization",
+  "synthetic_data_attestation": true,
+  "input_scenario": {
+    "summary": "Synthetic expedited prior authorization request arrives without required diagnostic imaging report.",
+    "statute_ref": "CMS-0057-F (42 CFR 438.210)",
+    "synthetic_inputs": {
+      "request_id": "SYN-PA-1001",
+      "expedited": true,
+      "imaging_attached": false
+    }
+  },
+  "expected_gate_action": "queue_missing_info",
+  "expected_hor_validation": "pass",
+  "hor_receipt_payload": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "subject": [
+      {
+        "name": "urn:bdargentumai:synthetic:eval:001:missing-info-notice",
+        "digest": {
+          "sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef0"
+        }
+      }
+    ],
+    "predicateType": "https://bdargentumai.com/standards/hor/v1.0.0",
+    "predicate": {
+      "hor_version": "1.0.0",
+      "receipt_id": "urn:uuid:10000001-0001-4001-8001-000000000001",
+      "otel": {
+        "trace_id": "4bf92f3577b34da6a3ce929d0e0e0001",
+        "span_id": "00f067aa0ba90001",
+        "parent_span_id": "b7ad6b7169203331",
+        "desk_id": "healthcare/prior-authorization",
+        "desk_contract_version": "1.0.0"
+      },
+      "trigger": {
+        "reason": "deterministic_check_failed",
+        "trigger_rule_id": "DET-HC-PRIORAUT-DOC-02",
+        "review_mode": "mandated",
+        "triggered_at_utc": "2026-12-25T11:30:00Z"
+      },
+      "reviewer": {
+        "reviewer_id": "rev-um-rn-1001",
+        "role": "Utilization Management RN",
+        "authority_scope": "Issue missing-information request and pause PA clock",
+        "license_or_credential_class": "RN-UM-Licensed",
+        "authentication_method": "fido2_webauthn"
+      },
+      "evidence_reviewed": {
+        "artifacts": [
+          {
+            "artifact_id": "syn-pa-bundle-1001",
+            "artifact_type": "FHIR-R4-PAS-Bundle",
+            "sha256": "111122223333444455556666777788889999aaaabbbbccccddddeeeeffff0001",
+            "citations": [
+              "Claim.supportingInfo[0]"
+            ]
+          }
+        ],
+        "deterministic_checks_seen": [
+          {
+            "rule_id": "DET-HC-PRIORAUT-DOC-02",
+            "outcome": "fail",
+            "detail": "Required diagnostic imaging attachment missing from submission packet."
+          }
+        ],
+        "review_duration_ms": 45000,
+        "anti_rubber_stamp_signals": {
+          "artifacts_opened_count": 1,
+          "fields_inspected_count": 5,
+          "minimum_review_threshold_met": true
+        }
+      },
+      "decision": {
+        "outcome": "returned_for_missing_info",
+        "rationale_code": "MISSING_CLINICAL_IMAGING",
+        "rationale_note": "Returned packet to provider requesting MRI report before medical necessity review.",
+        "override_flag": false,
+        "edits_summary": null
+      },
+      "statutory_clock": {
+        "statute_ref": "CMS-0057-F (42 CFR 438.210)",
+        "clock_name": "Expedited 72h PA Clock",
+        "received_at_utc": "2026-12-25T10:00:00Z",
+        "deadline_at_utc": "2026-12-28T10:00:00Z",
+        "decided_at_utc": "2026-12-25T11:30:00Z",
+        "time_remaining_seconds": 253800,
+        "clock_status": "paused_for_missing_info"
+      },
+      "worm_metadata": {
+        "worm_retention_days": 2190,
+        "hash_chain_prev_sha256": "GENESIS",
+        "eu_ai_act_article_refs": [
+          "Art. 12",
+          "Art. 14"
+        ],
+        "regulatory_tags": [
+          "CMS-0057-F",
+          "42-CFR-438"
+        ],
+        "dsse_signing_profile": "dsse-v1-ecdsa-p256-kms"
+      }
+    }
+  },
+  "failure_reason_if_fail": null
+}

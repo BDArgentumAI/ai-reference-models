@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bdargentumai.com/standards/schemas/odc-v1.0.0.schema.json",
+  "title": "BDArgentumAI Regulated Operations Desk Contract (ODC v1.0.0)",
+  "description": "JSON Schema Draft 2020-12 defining a machine-readable Regulated Operations Desk Contract and Shadow-to-Production Gate specification for human-supervised enterprise AI desks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "desk_id",
+    "sector",
+    "title",
+    "summary",
+    "source_url",
+    "intake_channels",
+    "connected_systems",
+    "deterministic_pre_checks",
+    "human_decision_boundary",
+    "statutory_clocks",
+    "shadow_mode_graduation",
+    "kill_switch_and_permissions",
+    "interoperability_hooks"
+  ],
+  "properties": {
+    "spec_version": {
+      "const": "1.0.0"
+    },
+    "desk_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
+      "description": "Canonical desk identifier in sector/slug format."
+    },
+    "sector": {
+      "type": "string",
+      "enum": [
+        "aviation",
+        "chauffeured-transportation",
+        "commercial-insurance",
+        "commercial-real-estate",
+        "events",
+        "healthcare",
+        "hospitality",
+        "logistics",
+        "sales-revenue-ops"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 4
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 20
+    },
+    "source_url": {
+      "type": "string",
+      "pattern": "^https://bdargentumai\\.com/solutions/[a-z0-9-]+/[a-z0-9-]+/$"
+    },
+    "intake_channels": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 2
+      }
+    },
+    "connected_systems": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 2
+      }
+    },
+    "deterministic_pre_checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule_id",
+          "description",
+          "fail_action"
+        ],
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9-]+$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 10
+          },
+          "fail_action": {
+            "type": "string",
+            "enum": [
+              "halt_and_escalate",
+              "queue_missing_info",
+              "flag_for_reviewer"
+            ]
+          }
+        }
+      }
+    },
+    "human_decision_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "non_negotiable_human_actions",
+        "prohibited_autonomous_actions",
+        "required_reviewer_role",
+        "hor_receipt_required"
+      ],
+      "properties": {
+        "non_negotiable_human_actions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 8
+          }
+        },
+        "prohibited_autonomous_actions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 8
+          }
+        },
+        "required_reviewer_role": {
+          "type": "string",
+          "minLength": 3
+        },
+        "hor_receipt_required": {
+          "const": true
+        }
+      }
+    },
+    "statutory_clocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "statute_ref",
+          "clock_name",
+          "sla_window",
+          "tolling_permitted"
+        ],
+        "properties": {
+          "statute_ref": {
+            "type": "string",
+            "minLength": 2
+          },
+          "clock_name": {
+            "type": "string",
+            "minLength": 3
+          },
+          "sla_window": {
+            "type": "string",
+            "minLength": 2
+          },
+          "tolling_permitted": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "shadow_mode_graduation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_shadow_days",
+        "min_sample_cases",
+        "exact_match_floor",
+        "severe_error_ceiling",
+        "drift_rollback_trigger"
+      ],
+      "properties": {
+        "min_shadow_days": {
+          "type": "integer",
+          "minimum": 14
+        },
+        "min_sample_cases": {
+          "type": "integer",
+          "minimum": 50
+        },
+        "exact_match_floor": {
+          "type": "number",
+          "minimum": 0.9,
+          "maximum": 1
+        },
+        "severe_error_ceiling": {
+          "const": 0
+        },
+        "drift_rollback_trigger": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    },
+    "kill_switch_and_permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "halt_triggers",
+        "fallback_mode",
+        "permission_change_audit_required",
+        "max_halt_latency_seconds"
+      ],
+      "properties": {
+        "halt_triggers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 8
+          }
+        },
+        "fallback_mode": {
+          "const": "manual_queue_routing"
+        },
+        "permission_change_audit_required": {
+          "const": true
+        },
+        "max_halt_latency_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        }
+      }
+    },
+    "interoperability_hooks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "opa_policy_package",
+        "oscal_control_ids",
+        "otel_service_name"
+      ],
+      "properties": {
+        "opa_policy_package": {
+          "type": "string",
+          "pattern": "^bdargentumai\\.odc\\.[a-z0-9_]+\\.[a-z0-9_]+$"
+        },
+        "oscal_control_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}-[0-9]+(\\.[0-9]+)?$"
+          }
+        },
+        "otel_service_name": {
+          "type": "string",
+          "pattern": "^bdargentumai-desk-[a-z0-9-]+$"
+        }
+      }
+    }
+  }
+}

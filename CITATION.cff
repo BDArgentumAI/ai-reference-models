@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+title: "BDArgentumAI Open Reference Models (HOR v1.0.0 and ODC v1.0.0)"
+message: "If you use these schemas, specifications, illustrative reference desks, or starter crosswalks in engineering, compliance, RFP, or research work, please cite this release."
+type: software
+version: "1.0.0"
+date-released: "2026-12-26"
+authors:
+  - name: "BDArgentumAI"
+    website: "https://bdargentumai.com"
+    email: "hello@bdargentumai.com"
+repository-code: "https://github.com/BDArgentumAI/ai-reference-models"
+url: "https://bdargentumai.com/standards/"
+# Zenodo Concept DOI and Version DOI placeholders (minted at public release):
+# identifiers:
+#   - type: doi
+#     value: "10.5281/zenodo.PENDING_CONCEPT_DOI"
+#     description: "Zenodo Concept DOI for all versions of BDArgentumAI Open Reference Models"
+#   - type: doi
+#     value: "10.5281/zenodo.PENDING_VERSION_DOI"
+#     description: "Zenodo Version DOI for v1.0.0"
+keywords:
+  - "AI governance"
+  - "human oversight"
+  - "in-toto"
+  - "OpenTelemetry"
+  - "operations desk contract"
+  - "JSON Schema"
+  - "EU AI Act"
+  - "CMS-0057-F"
+  - "NIST AI RMF"
+  - "regulated AI"
+license:
+  - "Apache-2.0"
+  - "CC-BY-4.0"
+abstract: >-
+  Open JSON Schema Draft 2020-12 specifications, RFC-grade documentation,
+  synthetic test receipts, 5 illustrative reference desk contracts, a starter
+  crosswalk subset, and a starter conformance pack defining the Human-Oversight
+  Evidence and Statutory-Clock Receipt (HOR v1.0.0) and the Regulated Operations
+  Desk Contract (ODC v1.0.0).

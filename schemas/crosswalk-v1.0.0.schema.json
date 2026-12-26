@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bdargentumai.com/standards/schemas/crosswalk-v1.0.0.schema.json",
+  "title": "BDArgentumAI Regulatory-to-Control Crosswalk Entry (v1.0.0)",
+  "description": "JSON Schema Draft 2020-12 defining a primary-sourced regulatory-to-control crosswalk mapping statutory clocks and obligations to ODC v1.0.0 desks, deterministic pre-checks, human decision boundaries, HOR v1.0.0 receipt fields, NIST OSCAL controls, and OPA policy packages.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "crosswalk_id",
+    "domain",
+    "statute_or_standard",
+    "effective_or_deadline_date",
+    "clock_or_obligation",
+    "mapped_desk_ids",
+    "deterministic_pre_check",
+    "human_decision_boundary",
+    "required_hor_fields",
+    "oscal_control_ids",
+    "opa_policy_ref"
+  ],
+  "properties": {
+    "crosswalk_id": {
+      "type": "string",
+      "pattern": "^CW-[A-Z0-9]+-[0-9]{3}$"
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "healthcare",
+        "events",
+        "commercial-insurance",
+        "hospitality",
+        "aviation",
+        "logistics",
+        "chauffeured-transportation",
+        "commercial-real-estate",
+        "sales-revenue-ops",
+        "ai-governance",
+        "mymes-modular-medicaid"
+      ]
+    },
+    "statute_or_standard": {
+      "type": "string",
+      "minLength": 3
+    },
+    "effective_or_deadline_date": {
+      "type": "string",
+      "minLength": 4
+    },
+    "clock_or_obligation": {
+      "type": "string",
+      "minLength": 10
+    },
+    "mapped_desk_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9-]+/[a-z0-9-]+|cross-sector|mymes/\\*)$"
+      }
+    },
+    "deterministic_pre_check": {
+      "type": "string",
+      "minLength": 10
+    },
+    "human_decision_boundary": {
+      "type": "string",
+      "minLength": 10
+    },
+    "required_hor_fields": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 3
+      }
+    },
+    "oscal_control_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}-[0-9]+(\\.[0-9]+)?$"
+      }
+    },
+    "opa_policy_ref": {
+      "type": "string",
+      "pattern": "^bdargentumai\\.crosswalk\\.[a-z0-9_]+\\.[a-z0-9_]+$"
+    }
+  }
+}

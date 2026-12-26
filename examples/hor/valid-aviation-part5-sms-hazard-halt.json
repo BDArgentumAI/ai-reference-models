@@ -1,0 +1,97 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "urn:bdargentumai:synthetic:aviation:sms-hazard-2026-0419:dispatch-halt",
+      "digest": {
+        "sha256": "f0e1d2c3b4a5968778695a4b3c2d1e0f1029384756abcdef1234567890abcdef"
+      }
+    }
+  ],
+  "predicateType": "https://bdargentumai.com/standards/hor/v1.0.0",
+  "predicate": {
+    "hor_version": "1.0.0",
+    "receipt_id": "urn:uuid:3b241101-e2bb-4255-8caf-4136c566a962",
+    "otel": {
+      "trace_id": "80e1afed08e019fc1110464cfa66635c",
+      "span_id": "7a085853722dc6d2",
+      "parent_span_id": "5e9123a8b41c09ef",
+      "desk_id": "aviation/sms-safety-reporting",
+      "desk_contract_version": "1.0.0"
+    },
+    "trigger": {
+      "reason": "deterministic_check_failed",
+      "trigger_rule_id": "DET-AV-SMS-MEL-03",
+      "review_mode": "mandated",
+      "triggered_at_utc": "2026-12-25T09:05:12Z"
+    },
+    "reviewer": {
+      "reviewer_id": "rev-av-do-0014",
+      "role": "Part 135 Director of Operations",
+      "authority_scope": "Halt flight release, escalate SMS hazard assessment, and mandate corrective maintenance action",
+      "license_or_credential_class": "FAA-Part135-119.69-Director-of-Operations",
+      "authentication_method": "hardware_token_sso"
+    },
+    "evidence_reviewed": {
+      "artifacts": [
+        {
+          "artifact_id": "synthetic-sms-hazard-report-0419",
+          "artifact_type": "SMS-Hazard-Intake-JSON",
+          "sha256": "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
+          "citations": [
+            "hazard.severity_matrix.score",
+            "aircraft.mel_deferral_log[0].expiry_utc"
+          ]
+        }
+      ],
+      "deterministic_checks_seen": [
+        {
+          "rule_id": "DET-AV-SMS-MEL-03",
+          "outcome": "fail",
+          "detail": "Open MEL Category B deferral overlaps with high-severity runway surface hazard report."
+        },
+        {
+          "rule_id": "DET-AV-DUTY-135",
+          "outcome": "pass",
+          "detail": "Assigned flight crew rest and duty limits within 14 CFR 135.267 thresholds."
+        }
+      ],
+      "review_duration_ms": 94500,
+      "anti_rubber_stamp_signals": {
+        "artifacts_opened_count": 1,
+        "fields_inspected_count": 6,
+        "minimum_review_threshold_met": true
+      }
+    },
+    "decision": {
+      "outcome": "halted",
+      "rationale_code": "SMS_UNMITIGATED_HIGH_SEVERITY_HAZARD",
+      "rationale_note": "Halted automated trip release pending Director of Maintenance sign-off on MEL deferral closure and updated runway braking action report.",
+      "override_flag": false,
+      "edits_summary": null
+    },
+    "statutory_clock": {
+      "statute_ref": "FAA 14 CFR Part 5 (5.95 and 5.97)",
+      "clock_name": "SMS High-Severity Hazard Assessment and Record Retention Clock",
+      "received_at_utc": "2026-12-25T09:00:00Z",
+      "deadline_at_utc": "2026-12-25T13:00:00Z",
+      "decided_at_utc": "2026-12-25T09:12:40Z",
+      "time_remaining_seconds": 13640,
+      "clock_status": "within_sla"
+    },
+    "worm_metadata": {
+      "worm_retention_days": 1825,
+      "hash_chain_prev_sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef0",
+      "eu_ai_act_article_refs": [
+        "Art. 12",
+        "Art. 14"
+      ],
+      "regulatory_tags": [
+        "FAA-14-CFR-Part-5",
+        "FAA-14-CFR-Part-135",
+        "SMS-5.97"
+      ],
+      "dsse_signing_profile": "dsse-v1-ecdsa-p256-kms"
+    }
+  }
+}

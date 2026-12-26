@@ -1,0 +1,60 @@
+{
+  "crosswalk_version": "1.0.0",
+  "steward": "BDArgentumAI",
+  "domain": "aviation",
+  "scope": "starter_public_subset",
+  "notice": "Starter public crosswalk subset for the illustrative reference desk in this domain. The complete domain crosswalk is licensed commercially by BDArgentumAI.",
+  "entry_count": 2,
+  "entries": [
+    {
+      "crosswalk_id": "CW-AV-001",
+      "domain": "aviation",
+      "statute_or_standard": "FAA 14 CFR Part 5 (SMS, 5.95 and 5.97)",
+      "effective_or_deadline_date": "2027-05-28 (Part 135 Declaration of Compliance)",
+      "clock_or_obligation": "Maintain Safety Management System hazard identification, risk assessment, and 5-year retention of safety risk management and assurance records (5.97).",
+      "mapped_desk_ids": [
+        "aviation/sms-readiness"
+      ],
+      "deterministic_pre_check": "Cross-check active MEL deferrals and open MRO findings against SMS severity matrix; halt release automatically on unmitigated high-severity hazards.",
+      "human_decision_boundary": "Part 135 Director of Operations, Director of Maintenance, or Safety Manager MUST authorize hazard mitigations, MEL closures, and flight release overrides.",
+      "required_hor_fields": [
+        "predicate.reviewer.license_or_credential_class",
+        "predicate.trigger.reason",
+        "predicate.decision.outcome",
+        "predicate.worm_metadata.worm_retention_days"
+      ],
+      "oscal_control_ids": [
+        "AC-3",
+        "AU-2",
+        "AU-9",
+        "IR-4",
+        "SI-4"
+      ],
+      "opa_policy_ref": "bdargentumai.crosswalk.aviation.faa_part_5_sms"
+    },
+    {
+      "crosswalk_id": "CW-AV-002",
+      "domain": "aviation",
+      "statute_or_standard": "FAA 14 CFR Part 135 (135.267 Flight & Duty Limits)",
+      "effective_or_deadline_date": "ongoing",
+      "clock_or_obligation": "Enforce flight crew rest, duty, and flight-time limits prior to Part 135 charter dispatch and trip changes.",
+      "mapped_desk_ids": [
+        "aviation/sms-readiness"
+      ],
+      "deterministic_pre_check": "Calculate rolling 24-hour, quarterly, and annual flight/duty totals deterministically; halt trip assignment if any 135.267 rest threshold is breached.",
+      "human_decision_boundary": "Chief Pilot or Director of Operations MUST approve crew swaps, duty extensions within regulatory bounds, or trip cancellations.",
+      "required_hor_fields": [
+        "predicate.evidence_reviewed.deterministic_checks_seen",
+        "predicate.reviewer.authority_scope",
+        "predicate.decision.outcome"
+      ],
+      "oscal_control_ids": [
+        "AC-3",
+        "AU-2",
+        "AU-9",
+        "SI-4"
+      ],
+      "opa_policy_ref": "bdargentumai.crosswalk.aviation.faa_135_267_duty"
+    }
+  ]
+}
